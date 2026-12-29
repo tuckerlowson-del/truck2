@@ -1,0 +1,6 @@
+{
+  "appId": "com.rigroad.longhaul",
+  "appName": "RigRoad: Long Haul Life",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
