@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f1113">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>RigRoad: Long Haul Life</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game"></div><div id="rainGlass"></div><div id="wiper"><i></i><i></i></div><div id="vignette"></div>
+<div id="hud" class="hidden">
+  <div id="tl" class="box"><div id="clock">07:30</div><div id="money">R 0</div><div id="wx"></div></div>
+  <div id="moneyFx"></div>
+  <div id="needs" class="box">
+    <div class="n"><span>Food</span><div class="meter"><i id="nHunger"></i></div></div>
+    <div class="n"><span>Rest</span><div class="meter"><i id="nFatigue"></i></div></div>
+    <div class="n"><span>Hours</span><div class="meter"><i id="nDrive"></i></div></div>
+    <span id="nHungerT" class="hidden"></span><span id="nFatigueT" class="hidden"></span><span id="nDriveT" style="text-align:right"></span>
+  </div>
+  <div id="gps" class="box hidden"></div><div id="jobCard" class="box hidden"></div><div id="toasts"></div><div id="notify" class="box hidden"></div><div id="prompt" class="box hidden"></div>
+  <div id="mini"><canvas id="miniCv" width="190" height="190"></canvas></div><div id="radioBox" class="box">Radio<small></small></div><div id="warn"></div>
+  <div id="cluster" class="box"><div id="limit">80</div><div id="spd">0<small>KM/H</small></div><div id="rpmBox"><div id="gear">D1</div><div id="rpmBar"><i></i></div>
+  <div class="gl"><span>Fuel</span><div class="bar" id="fuelB"><i id="fuelBar" style="background:var(--amber)"></i></div><span id="fuelTxt"></span></div>
+  <div class="gl"><span>Air</span><div class="bar"><i id="airBar" style="background:var(--blue)"></i></div><span id="airTxt"></span></div>
+  <div class="gl"><span>Temp</span><div class="bar"><i id="tmpBar" style="background:var(--green)"></i></div><span id="tmpTxt"></span></div></div></div>
+  <div id="fpsBox" class="box hidden" style="position:absolute;left:50%;transform:translateX(-50%);top:52px;padding:3px 8px;font-size:12px;font-family:var(--font)"></div>
+</div>
+<div id="touch" class="hidden"><div id="touchMain"></div><button class="tb" id="tLeft">◀</button><button class="tb" id="tRight">▶</button><div class="tb hidden" id="tWheel"></div><button class="tb" id="tBrake">Brake</button><button class="tb" id="tGas">Gas</button><div id="tBtns"></div></div>
+<div id="mapView" class="hidden"><div class="phead"><h2 id="mapTitle">Map</h2><button class="btn" id="mapZoomOut">−</button><button class="btn" id="mapZoomIn">+</button><button class="btn" id="mapCenter">Centre</button><button class="pclose" id="mapClose" aria-label="Close map">×</button></div><canvas id="mapCanvas"></canvas><div id="mapLegend"><span style="color:#f2a900">D</span> Depot · <span style="color:#e5484d">F</span> Fuel · <span style="color:#ff8a3d">E</span> Diner · <span style="color:#c08bff">M</span> Motel · <span style="color:#7ee28b">R</span> Rest · <span style="color:#4ea1ff">G</span> Garage · <span style="color:#3fb950">T</span> Dealer · W Wash · P Police · B Bank · H HQ<br>Tap a town to set GPS · drag to pan · pinch or scroll to zoom</div></div>
+<div id="modal" class="hidden"></div><div id="menu"><div id="menuInner"></div></div><div id="loading" class="hidden"><div id="loadBox"><div id="loadTitle">Loading</div><div id="loadMsg"></div><div class="bar"><i id="loadBar"></i></div><div id="loadTip"></div></div></div>
+<div id="fadeOv"></div><div id="flashOv"></div><div id="blinkOv"></div><div id="rotate">Turn your phone sideways<p>RigRoad plays in landscape.</p></div><div id="fatal" class="hidden"></div><noscript><div style="padding:30px">RigRoad needs JavaScript enabled.</div></noscript>
+<script src="lib/three.min.js"></script>
+<script src="js/data.js"></script><script src="js/util.js"></script><script src="js/world.js"></script><script src="js/worldparts.js"></script><script src="js/models.js"></script><script src="js/vehicle.js"></script><script src="js/audio.js"></script><script src="js/input.js"></script><script src="js/traffic.js"></script><script src="js/game.js"></script><script src="js/systems.js"></script><script src="js/storage.js"></script><script src="js/ui.js"></script>
+</body></html>
