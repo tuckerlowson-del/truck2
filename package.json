@@ -1,0 +1,34 @@
+{
+  "name": "rigroad-long-haul-life",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RigRoad: Long Haul Life - offline 3D trucking simulator",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "node scripts/build-web.mjs",
+    "android:debug": "npm run build && (test -d android || npx cap add android) && npx cap sync android && cd android && ./gradlew assembleDebug",
+    "linux": "npm run build && electron-builder --linux AppImage --x64 --publish never"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.rigroad.longhaul",
+    "productName": "RigRoad Long Haul Life",
+    "directories": { "output": "out/linux" },
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Game",
+      "synopsis": "3D long-haul trucking simulator",
+      "description": "An offline 3D trucking simulator."
+    },
+    "artifactName": "RigRoad-${version}-${arch}.${ext}"
+  }
+}
